@@ -3,44 +3,61 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#6b4fa1">
+  <meta name="theme-color" content="#1d2140">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <title>Questionário</title>
   <style>
-    :root { --roxo: #6b4fa1; --roxo-claro: #efe9f8; --fundo: #f7f4ef; --texto: #2b2533; --suave: #6f6878; --linha: #e4dfe9; --verde: #2f7d5b; --erro: #b3413b; }
+    @font-face { font-family: 'Instrument Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url('fontes/InstrumentSerif-normal-latin.woff2') format('woff2'); }
+    @font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url('fontes/InstrumentSerif-italic-latin.woff2') format('woff2'); }
+    @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('fontes/Manrope-normal-latin.woff2') format('woff2'); }
+    :root { --noite: #1d2140; --floresta: #272c52; --roxo: #6f58a8; --roxo-2: #9a89cc; --ouro: #cdbcf0; --roxo-claro: #efecf7; --fundo: #f9f8fc;
+      --texto: #23263a; --suave: #5e6279; --linha: rgba(35, 38, 58, .14); --verde: #2f7a55; --erro: #b4374d; --ease: cubic-bezier(.22, 1, .36, 1); }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--fundo); color: var(--texto); font-size: 17px; line-height: 1.5; }
-    main { max-width: 640px; margin: 0 auto; padding: 18px 16px 120px; }
-    h1 { font-size: 1.35rem; line-height: 1.25; margin: 6px 0 4px; }
+    body { margin: 0; font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-weight: 500; background: var(--fundo); color: var(--texto); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    main > .de { color: var(--ouro); font-size: .74rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    main > h1 { color: #efecf7; margin-bottom: 26px; }
+    body::before { content: ""; position: absolute; inset: 0 0 auto; height: 210px; z-index: -1; border-radius: 0 0 34px 34px;
+      background: radial-gradient(420px 260px at 85% -10%, rgba(141, 124, 207, .55), transparent 70%), radial-gradient(320px 220px at 10% 120%, rgba(111, 143, 191, .35), transparent 70%), var(--noite); }
+    main { max-width: 640px; margin: 0 auto; padding: 26px 16px 120px; }
+    main > *:first-child { animation: entra .8s var(--ease) both; }
+    @keyframes entra { from { opacity: 0; transform: translateY(16px); } }
+    h1 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 2.2rem; letter-spacing: -.02em; line-height: 1.05; margin: 6px 0 6px; }
+    h1 em { font-style: italic; color: var(--roxo); }
     .de { color: var(--suave); font-size: .9rem; }
-    .cartao { background: #fff; border-radius: 16px; padding: 18px; margin: 14px 0; box-shadow: 0 1px 3px rgba(40, 20, 60, .08); }
+    .cartao { background: #fff; border-radius: 24px; padding: 22px; margin: 14px 0; box-shadow: inset 0 0 0 1px rgba(35, 38, 58, .08), 0 24px 50px -30px rgba(29, 33, 64, .45); animation: entra .8s var(--ease) both; }
     .instrucao { white-space: pre-line; }
-    label.campo { display: block; font-weight: 600; margin-top: 6px; }
-    input[type=text] { width: 100%; font: inherit; padding: 12px; border: 1.5px solid var(--linha); border-radius: 10px; margin-top: 6px; }
+    label.campo { display: block; font-weight: 700; font-size: .9rem; margin-top: 6px; }
+    input[type=text] { width: 100%; font: inherit; padding: 13px 14px; border: 1px solid var(--linha); border-radius: 14px; margin-top: 6px; transition: border-color .3s, box-shadow .3s; }
+    input[type=text]:focus { outline: none; border-color: var(--roxo-2); box-shadow: 0 0 0 4px rgba(154, 137, 204, .2); }
     button { font: inherit; cursor: pointer; }
-    .btn { display: inline-block; width: 100%; border: 0; border-radius: 12px; padding: 15px; font-weight: 600; background: var(--roxo); color: #fff; margin-top: 10px; text-align: center; text-decoration: none; }
+    .btn { display: inline-block; width: 100%; border: 0; border-radius: 999px; padding: 16px; font-weight: 700; background: var(--floresta); color: #efecf7; margin-top: 12px; text-align: center; text-decoration: none; transition: transform .3s var(--ease), box-shadow .3s; }
+    .btn:active { transform: scale(.97); }
+    .btn:hover { box-shadow: 0 14px 34px -12px rgba(31, 36, 64, .6); }
     .btn.claro { background: var(--roxo-claro); color: var(--roxo); }
-    .btn.verde { background: #25a35a; }
-    .bloco { font-weight: 700; color: var(--roxo); margin: 26px 2px 4px; }
-    .item { background: #fff; border-radius: 16px; padding: 16px; margin: 12px 0; border: 2px solid transparent; transition: border-color .2s; }
+    .btn.verde { background: #25a35a; color: #fff; }
+    .bloco { font-size: .74rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--roxo); margin: 30px 4px 6px; }
+    .item { background: #fff; border-radius: 22px; padding: 18px; margin: 12px 0; box-shadow: inset 0 0 0 1px rgba(35, 38, 58, .08); border: 2px solid transparent; transition: border-color .3s, box-shadow .3s; }
     .item.falta { border-color: var(--erro); }
-    .item .n { color: var(--suave); font-size: .85rem; font-weight: 600; }
-    .item .txt { margin: 2px 0 12px; font-weight: 500; }
+    .item .n { color: var(--roxo); font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .item .txt { margin: 4px 0 12px; font-weight: 600; }
     .opcoes { display: grid; gap: 8px; }
-    .opcoes button { text-align: left; border: 1.5px solid var(--linha); background: #fff; border-radius: 12px; padding: 12px 14px; color: var(--texto); }
-    .opcoes button.sel { background: var(--roxo); border-color: var(--roxo); color: #fff; }
-    .barra { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--linha); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
+    .opcoes button { text-align: left; border: 0; box-shadow: inset 0 0 0 1px var(--linha); background: #fff; border-radius: 16px; padding: 13px 16px; color: var(--texto); font-weight: 600; transition: all .25s var(--ease); }
+    .opcoes button:hover { box-shadow: inset 0 0 0 1px var(--roxo-2); }
+    .opcoes button.sel { background: var(--roxo); color: #fff; box-shadow: 0 10px 22px -12px rgba(111, 88, 168, .9); animation: aperta .35s var(--ease); }
+    @keyframes aperta { 40% { transform: scale(.97); } }
+    .barra { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(255, 255, 255, .88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 -1px 0 var(--linha); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
     .barra > div { max-width: 640px; margin: 0 auto; display: flex; gap: 12px; align-items: center; }
-    .progresso { flex: 1; height: 8px; background: var(--linha); border-radius: 99px; overflow: hidden; }
-    .progresso i { display: block; height: 100%; background: var(--roxo); width: 0; transition: width .2s; }
-    .barra .btn { width: auto; margin: 0; padding: 12px 18px; }
+    .progresso { flex: 1; height: 8px; background: rgba(111, 88, 168, .12); border-radius: 99px; overflow: hidden; }
+    .progresso i { display: block; height: 100%; background: linear-gradient(90deg, var(--roxo), var(--roxo-2)); width: 0; transition: width .4s var(--ease); }
+    .barra .btn { width: auto; margin: 0; padding: 12px 20px; }
     .conta { font-size: .85rem; color: var(--suave); white-space: nowrap; }
-    textarea { width: 100%; font: 13px/1.4 ui-monospace, monospace; padding: 10px; border: 1.5px solid var(--linha); border-radius: 10px; word-break: break-all; }
+    textarea { width: 100%; font: 13px/1.4 ui-monospace, monospace; padding: 12px; border: 1px solid var(--linha); border-radius: 14px; word-break: break-all; }
     .ok { font-size: 3rem; text-align: center; }
     .nota { font-size: .85rem; color: var(--suave); }
     .erro { color: var(--erro); }
     [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
