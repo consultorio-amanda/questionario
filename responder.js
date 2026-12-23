@@ -11,7 +11,18 @@
 
   var pacote = location.hash.slice(1);
   if (!pacote) return falha('Este endereço precisa do link completo enviado pela psicóloga.');
-  Protocolo.desempacotar(pacote).then(function (obj) {
+  /** Link curto: as perguntas vêm do catalogo.js desta página. */
+  function abrirCurto(txt) {
+    var c = Protocolo.lerCurto(txt);
+    var e = c && typeof Catalogo === 'object' && Catalogo.testes[c.x];
+    if (!e) return Promise.reject(new Error('Este questionário não está disponível nesta página. Peça à psicóloga para enviar de novo.'));
+    if (Protocolo.resumo(e) !== c.h) return Promise.reject(new Error('Este link é de uma versão diferente do questionário. Peça à psicóloga para enviar de novo.'));
+    var q = JSON.parse(JSON.stringify(e));
+    q.p = c.p; q.k = c.k; q.a = c.a || Catalogo.prof; if (c.w) q.w = c.w;
+    return Promise.resolve(q);
+  }
+
+  (pacote[0] === 's' ? abrirCurto(pacote) : Protocolo.desempacotar(pacote)).then(function (obj) {
     q = obj;
     if (!q || !q.p || !q.k || !Array.isArray(q.it)) throw new Error('Link incompleto ou danificado. Peça à psicóloga para enviar de novo.');
     document.title = q.t || 'Questionário';

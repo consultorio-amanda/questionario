@@ -3,6 +3,7 @@
  *
  * Link:   <página>#<pacote>        o pacote vai depois do "#": o servidor nunca o recebe.
  *         pacote = 'z' + base64url(deflate(JSON))  (ou 'j' + base64url(JSON) sem compressão)
+ *         ou link curto 's…' quando as perguntas já estão no catalogo.js da página.
  * Volta:  NA1-<base64url( chave pública temporária (65 bytes) | iv (12) | texto cifrado AES-GCM )>
  *         Cifrado com a chave pública da Amanda (ECDH P-256): só o computador dela abre.
  */
@@ -109,6 +110,26 @@
       });
   }
 
+  // ---------- link curto ----------
+  // s<teste>.<pedido>.<chave>.<resumo>[.<whatsapp>[.<profissional>]]
+  // As perguntas ficam no catalogo.js da página; o resumo garante que o texto
+  // publicado é exatamente o que o sistema conhecia (senão o link é recusado).
+  function resumo(obj) {
+    var s = JSON.stringify(obj), h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return h.toString(36);
+  }
+  function montarCurto(c) {
+    var partes = ['s' + c.x, c.p, c.k, c.h, c.w || '', c.a ? encodeURIComponent(c.a) : ''];
+    while (!partes[partes.length - 1]) partes.pop();
+    return partes.join('.');
+  }
+  function lerCurto(txt) {
+    var p = String(txt || '').replace(/^#/, '').trim().split('.');
+    if (p.length < 4 || p[0][0] !== 's') return null;
+    return { x: p[0].slice(1), p: p[1], k: p[2], h: p[3], w: p[4] || '', a: p.length > 5 ? decodeURIComponent(p.slice(5).join('.')) : '' };
+  }
+
   /** respostas {1: índice, 2: índice…} ↔ texto "201.3" (um caractere por item, '.' = em branco) */
   function respostasParaTexto(resp, nItens) {
     var s = '';
@@ -124,6 +145,7 @@
   return {
     empacotar: empacotar, desempacotar: desempacotar, gerarChaves: gerarChaves,
     cifrar: cifrar, decifrar: decifrar, extrairCodigo: extrairCodigo,
-    respostasParaTexto: respostasParaTexto, textoParaRespostas: textoParaRespostas
+    respostasParaTexto: respostasParaTexto, textoParaRespostas: textoParaRespostas,
+    resumo: resumo, montarCurto: montarCurto, lerCurto: lerCurto
   };
 });
